@@ -182,6 +182,21 @@ function renderUpdatePageEditor() {
     ...(db.adminConfig.updatePageData || {})
   };
 
+  if (document.getElementById("updBrandTitle")) {
+    document.getElementById("updBrandTitle").value = upd.brandTitle || "Visa AutoFill Pro";
+    document.getElementById("updHeroTag1").value = upd.heroTag1 || "v11.0 MAJOR UPGRADE";
+    document.getElementById("updHeroTag2").value = upd.heroTag2 || "15+ TOOLS 100% FREE";
+    document.getElementById("updHeroTag3").value = upd.heroTag3 || "Startup Captcha Now 0.30 Cr + 1 Free Refill";
+    document.getElementById("updStat1Val").value = upd.stat1Val || "15+ Tools";
+    document.getElementById("updStat1Lbl").value = upd.stat1Lbl || "100% Free Forever (0 Credits)";
+    document.getElementById("updStat2Val").value = upd.stat2Val || "0.30 Cr";
+    document.getElementById("updStat2Lbl").value = upd.stat2Lbl || "Startup Captcha + 1st Refill FREE";
+    document.getElementById("updStat3Val").value = upd.stat3Val || "Unlimited";
+    document.getElementById("updStat3Lbl").value = upd.stat3Lbl || "Free Form Autofill & File Compression";
+    document.getElementById("updHeroBnDesc").value = upd.heroBnDesc || "";
+    document.getElementById("updFreeBannerTitle").value = upd.freeBannerTitle || "";
+    document.getElementById("updFreeBannerText").value = upd.freeBannerText || "";
+  }
   document.getElementById("updVideoTitle").value = upd.videoTitle || "";
   document.getElementById("updVideoSubtitle").value = upd.videoSubtitle || "";
   document.getElementById("updVideoBtnText").value = upd.videoBtnText || "";
@@ -299,6 +314,20 @@ function syncUpdateEditorToState() {
   db.adminConfig.autoOpenUpdatePage = document.getElementById("cfgAutoOpenUpdate").checked;
 
   db.adminConfig.updatePageData = {
+    ...(db.adminConfig.updatePageData || {}),
+    brandTitle: document.getElementById("updBrandTitle")?.value.trim() || "Visa AutoFill Pro",
+    heroTag1: document.getElementById("updHeroTag1")?.value.trim() || "v11.0 MAJOR UPGRADE",
+    heroTag2: document.getElementById("updHeroTag2")?.value.trim() || "15+ TOOLS 100% FREE",
+    heroTag3: document.getElementById("updHeroTag3")?.value.trim() || "Startup Captcha Now 0.30 Cr + 1 Free Refill",
+    stat1Val: document.getElementById("updStat1Val")?.value.trim() || "15+ Tools",
+    stat1Lbl: document.getElementById("updStat1Lbl")?.value.trim() || "100% Free Forever (0 Credits)",
+    stat2Val: document.getElementById("updStat2Val")?.value.trim() || "0.30 Cr",
+    stat2Lbl: document.getElementById("updStat2Lbl")?.value.trim() || "Startup Captcha + 1st Refill FREE",
+    stat3Val: document.getElementById("updStat3Val")?.value.trim() || "Unlimited",
+    stat3Lbl: document.getElementById("updStat3Lbl")?.value.trim() || "Free Form Autofill & File Compression",
+    heroBnDesc: document.getElementById("updHeroBnDesc")?.value.trim() || "",
+    freeBannerTitle: document.getElementById("updFreeBannerTitle")?.value.trim() || "",
+    freeBannerText: document.getElementById("updFreeBannerText")?.value.trim() || "",
     videoTitle: document.getElementById("updVideoTitle").value.trim(),
     videoSubtitle: document.getElementById("updVideoSubtitle").value.trim(),
     videoBtnText: document.getElementById("updVideoBtnText").value.trim(),
@@ -408,6 +437,35 @@ function renderSelectedUserReport() {
   }
 }
 
+
+const LINKABLE_SERVICES = {
+  statusCheck: "🔍 Status Check Link",
+  bgdDownload: "⬇ BGD Download Link",
+  eArrival: "⌖ E Arrival Portal Link",
+  airSuvidha: "➤ Air Suvidha Portal Link",
+  travelTax: "⊞ Travel Tax Portal Link",
+  portTax: "⌂ Port Tax Portal Link",
+  coverLetter: "📄 Cover Letter Portal Link (Optional)",
+  nocLetter: "💼 NOC Portal Link (Optional)",
+  undertaking: "📋 Undertaking Portal Link (Optional)"
+};
+
+function renderServiceLinksGrid() {
+  const grid = document.getElementById("serviceLinksGrid");
+  if (!grid) return;
+  const links = db.adminConfig.serviceLinks || {};
+  grid.innerHTML = Object.entries(LINKABLE_SERVICES)
+    .map(
+      ([key, label]) => `
+      <div>
+        <label>${label}</label>
+        <input type="text" data-srv-link-key="${key}" value="${escapeAttr(links[key] || "")}" placeholder="https://..." />
+      </div>
+    `
+    )
+    .join("");
+}
+
 function renderPricingInputs() {
   const grid = document.getElementById("pricingInputsGrid");
   const prices = db.adminConfig.servicePrices || {};
@@ -440,6 +498,7 @@ function renderDashboard() {
   document.getElementById("statApprovedAmt").textContent = `৳${approvedAmt}`;
 
   renderSelectedUserReport();
+  renderServiceLinksGrid();
   renderPricingInputs();
 
   document.getElementById("usersTableBody").innerHTML = users
@@ -524,6 +583,15 @@ async function persistAllSettings(msgText = "✅ সব পরিবর্তন
     updatedPrices[inp.dataset.priceKey] = Number(inp.value || 0);
   });
   db.adminConfig.servicePrices = updatedPrices;
+  const updatedLinks = {};
+  document.querySelectorAll("[data-srv-link-key]").forEach((inp) => {
+    const rawL = inp.value.trim();
+    if (rawL) {
+      updatedLinks[inp.dataset.srvLinkKey] = normalizeExternalUrl(rawL, rawL);
+      inp.value = updatedLinks[inp.dataset.srvLinkKey];
+    }
+  });
+  db.adminConfig.serviceLinks = updatedLinks;
 
   const newPass = document.getElementById("newAdminPassInput").value.trim();
   if (newPass) {

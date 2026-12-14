@@ -134,8 +134,56 @@
         Chrome প্রোফাইলে লগিন বা স্টার্টআপ হলে স্বয়ংক্রিয়ভাবে নতুন ট্যাবে <code>update.html</code> ওপেন করুন
       </label>
 
-      <h4 style="margin:0 0 10px;color:#1e293b;">ফিচার কার্ডসমূহ (Feature Cards, How to Use &amp; Cost):</h4>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div>
+          <label>Hero Brand Title</label>
+          <input type="text" id="updBrandTitle" />
+        </div>
+        <div>
+          <label>Hero Tag 1 (Badge)</label>
+          <input type="text" id="updHeroTag1" />
+        </div>
+        <div>
+          <label>Hero Tag 2 (Badge)</label>
+          <input type="text" id="updHeroTag2" />
+        </div>
+        <div>
+          <label>Stat 1 Value &amp; Label</label>
+          <input type="text" id="updStat1Val" placeholder="15+ Tools" style="margin-bottom:4px;" />
+          <input type="text" id="updStat1Lbl" placeholder="100% Free Forever (0 Credits)" />
+        </div>
+        <div>
+          <label>Stat 2 Value &amp; Label</label>
+          <input type="text" id="updStat2Val" placeholder="0.30 Cr" style="margin-bottom:4px;" />
+          <input type="text" id="updStat2Lbl" placeholder="Startup Captcha + 1st Refill FREE" />
+        </div>
+        <div>
+          <label>Stat 3 Value &amp; Label</label>
+          <input type="text" id="updStat3Val" placeholder="Unlimited" style="margin-bottom:4px;" />
+          <input type="text" id="updStat3Lbl" placeholder="Free Form Autofill & File Compression" />
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>Hero বাংলা বিবরণ</label>
+        <textarea id="updHeroBnDesc"></textarea>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>Free Banner Title</label>
+          <input type="text" id="updFreeBannerTitle" />
+        </div>
+        <div>
+          <label>Free Banner Text</label>
+          <textarea id="updFreeBannerText"></textarea>
+        </div>
+      </div>
+
+      <h4 style="margin:0 0 10px;color:#1e293b;">v11.0 ফিচার কার্ডসমূহ (Feature Cards, How to Use &amp; Cost):</h4>
       <div id="updateFeaturesEditorList"></div>
+      <h4 style="margin:14px 0 8px;color:#1e293b;">v10 / Existing Services কার্ডসমূহ:</h4>
+      <div id="v10FeaturesEditorList"></div>
+      <h4 style="margin:14px 0 8px;color:#1e293b;">Core &amp; Earlier Services কার্ডসমূহ:</h4>
+      <div id="coreFeaturesEditorList"></div>
 
       <div style="text-align:right;margin-top:8px;">
         <button type="button" class="btn-green" id="saveUpdateSectionBtn">💾 Save Update Page Changes</button>
@@ -245,6 +293,14 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="border-color:#bae6fd;background:#f8fcff;">
+      <h3>🔗 Additional Services বাটনের লিংক সেট করুন (Link-Based Services)</h3>
+      <p style="font-size:12.5px;color:#475569;margin:4px 0 12px;">
+        যেকোনো লিংক-ভিত্তিক বাটনে ক্লিক করলে এখানে বসানো URL ওপেন হবে (ফর্ম অটোফিল বাটনগুলো সরাসরি ওয়েবসাইটের ফর্ম পূরণের জন্য রেডি থাকে)।
+      </p>
+      <div class="grid-3" id="serviceLinksGrid"></div>
     </div>
 
     <div class="card">
